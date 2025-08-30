@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap');
+*{
+    margin: 0px;
+    padding: 0px;
+    border: none;
+    outline: none;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style-type: none;
+    position:relative;
+}
+:root{
+    --white:white;
+    --myblue:rgb(56, 56, 103);
+}
+body{
+    height:100svh;
+    max-width: 100svw;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: 70px 1fr 50px;
+    grid-template-areas: 
+    "header header"
+    "aside content"
+    "aside footer";
+    font-family: "Indie Flower", cursive;
+}
+a{
+    color:var(--white);
+}
+header{
+    display: flex;
+    color: var(--white);
+    background-color:var(--myblue) ;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    grid-area: header;
+}
+nav ul{
+    display:flex;
+    gap:10px;
+    align-items: center;
+}
+aside{
+    background-color: rgb(120, 120, 225);
+    color:var(--white);
+    padding: 10px 20px;
+    font-weight: bold;
+    grid-area: aside;
+}
+aside p{
+    margin: 10px;
+}
+.images{
+    display:grid;
+    grid-template-columns: repeat(auto-fill,minmax(300px,1fr));
+    gap: 10px;
+    padding: 10px;
+    grid-area: content;
+
+}
+.images div img{
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+}
+footer{
+    background-color: var(--myblue);
+    color: var(--white);
+    text-align: center;
+    padding: 20px;
+    grid-area: footer;
+}
+@media(max-width:768px){
+    aside{
+        display:none;
+    }
+    body{
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+        "footer"
+        "content"
+        "footer";
+    }
+}
